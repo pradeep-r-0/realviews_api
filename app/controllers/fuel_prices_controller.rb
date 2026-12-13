@@ -21,7 +21,6 @@ class FuelPricesController < ApplicationController
       else
         Rails.logger.info "FuelPrices diagnostic: no rows for state='#{state}' and fuel_type='#{type}'"
       end
-q
       price_record = matching_scope.where("date <= ?", date).order(date: :desc).first
 
       if price_record
